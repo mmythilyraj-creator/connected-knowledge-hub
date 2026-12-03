@@ -12,11 +12,8 @@ import {
   Search,
   Bell,
   CircleHelp,
-  ChevronDown,
-  Briefcase,
   LogOut,
   UserCircle2,
-  Check,
   Layers,
   BookOpen,
   FileSearch,
@@ -24,8 +21,7 @@ import {
   Boxes,
 } from "lucide-react";
 import { Logo, LogoMark } from "./Logo";
-import { useApp } from "./app-context";
-import { USER, PORTFOLIOS, DOMAINS, RECENT_APPS, FOCUS_AREAS } from "@/lib/bankx-data";
+import { USER, DOMAINS, RECENT_APPS, FOCUS_AREAS } from "@/lib/bankx-data";
 import {
   CommandDialog,
   CommandEmpty,
@@ -165,7 +161,6 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
             </kbd>
           </Button>
           <div className="ml-auto flex items-center gap-1.5">
-            <PortfolioSelector />
             <Notifications />
             <Help />
             <UserMenu />
@@ -175,34 +170,6 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
       </div>
       <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </div>
-  );
-}
-
-function PortfolioSelector() {
-  const { portfolio, setPortfolio } = useApp();
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="hidden h-10 items-center gap-2 rounded-xl border border-border px-3 text-sm hover:border-primary/40 lg:flex">
-        <Briefcase className="size-4 text-accent" />
-        <span className="text-muted-foreground">Portfolio</span>
-        <span className="font-medium">{portfolio}</span>
-        <ChevronDown className="size-3.5 text-muted-foreground" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel>Switch portfolio</DropdownMenuLabel>
-        {PORTFOLIOS.map((p) => (
-          <DropdownMenuItem
-            key={p}
-            onSelect={() => {
-              setPortfolio(p);
-            }}
-          >
-            <Briefcase className="size-4" /> {p}
-            {p === portfolio && <Check className="ml-auto size-4 text-primary" />}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }
 
@@ -268,15 +235,15 @@ function UserMenu() {
         </span>
         <span className="hidden text-left leading-tight xl:block">
           <span className="block text-sm font-medium">{USER.name}</span>
-          <span className="block text-[11px] text-muted-foreground">{USER.role}</span>
+          <span className="block text-[11px] text-muted-foreground">role: {USER.role}</span>
+          <span className="block text-[11px] text-muted-foreground">dept: {USER.department}</span>
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel className="font-normal">
           <p className="font-medium">{USER.name}</p>
-          <p className="text-xs text-muted-foreground">
-            {USER.role} · {USER.department}
-          </p>
+          <p className="text-xs text-muted-foreground">role: {USER.role}</p>
+          <p className="text-xs text-muted-foreground">dept: {USER.department}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
