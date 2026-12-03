@@ -2,7 +2,6 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff, KeyRound, Loader2, Lock, Mail, Network } from "lucide-react";
 import { Logo } from "@/components/bankx/Logo";
-import networkPanelAsset from "@/assets/login-network-panel.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -22,6 +21,77 @@ export const Route = createFileRoute("/")({
   }),
   component: Login,
 });
+
+function NetworkBg() {
+  const nodes = [
+    [120, 140],
+    [320, 90],
+    [520, 200],
+    [260, 320],
+    [460, 420],
+    [680, 330],
+    [160, 520],
+    [620, 560],
+    [820, 160],
+    [880, 480],
+  ] as const;
+  const links = [
+    [0, 1],
+    [1, 2],
+    [0, 3],
+    [3, 4],
+    [2, 5],
+    [4, 5],
+    [3, 6],
+    [4, 7],
+    [5, 8],
+    [5, 9],
+    [7, 9],
+    [2, 8],
+  ] as const;
+
+  return (
+    <svg
+      className="absolute inset-0 size-full"
+      viewBox="0 0 1000 700"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      {links.map(([a, b], index) => {
+        const start = nodes[a];
+        const end = nodes[b];
+        if (start === undefined || end === undefined) {
+          return null;
+        }
+        return (
+          <line
+            key={index}
+            x1={start[0]}
+            y1={start[1]}
+            x2={end[0]}
+            y2={end[1]}
+            stroke="var(--primary)"
+            strokeOpacity=".35"
+            strokeWidth="1"
+            className="animate-dash"
+          />
+        );
+      })}
+      {nodes.map(([x, y], index) => (
+        <g key={index}>
+          <circle cx={x} cy={y} r="14" fill="var(--primary)" opacity=".08" />
+          <circle
+            cx={x}
+            cy={y}
+            r="3.5"
+            fill={index % 3 === 0 ? "var(--accent)" : "var(--primary)"}
+            className="animate-node"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 function Login() {
   const navigate = useNavigate();
@@ -44,14 +114,9 @@ function Login() {
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-[1.15fr_1fr]">
       <section className="relative hidden overflow-hidden border-r border-border bg-sidebar lg:block">
-        <img
-          src={networkPanelAsset.url}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-sidebar via-sidebar/88 to-sidebar/40" />
-        <div className="absolute inset-0 bg-linear-to-t from-sidebar/95 via-sidebar/25 to-sidebar/55" />
+        <div className="absolute inset-0 bg-grid" />
+        <div className="absolute inset-0 bg-hero" />
+        <NetworkBg />
         <div className="relative flex h-full flex-col justify-between p-12 text-sidebar-foreground">
           <Logo inverse />
           <div className="max-w-xl">

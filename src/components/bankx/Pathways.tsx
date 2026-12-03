@@ -24,24 +24,24 @@ const PATHS = [
 
 export function Pathways({ active }: { active: "explore" | "discover" }): ReactElement {
   return (
-    <div role="tablist" aria-label="Pathways" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div role="tablist" aria-label="Pathways" className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
       {PATHS.map((p) => {
         const on = p.id === active;
         const inner = (
           <>
             <span
               className={cn(
-                "flex size-8 shrink-0 items-center justify-center rounded-xl border border-sidebar-border shadow-raised",
+                "flex size-7 shrink-0 items-center justify-center rounded-lg border border-sidebar-border shadow-raised",
                 on ? "bg-signal text-primary-foreground" : "bg-sidebar-accent text-sidebar-primary",
               )}
             >
-              <p.icon className="size-4" />
+              <p.icon className="size-3.5" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold text-sidebar-foreground">
+              <span className="block truncate text-[13px] leading-tight font-semibold text-sidebar-foreground">
                 {p.label}
               </span>
-              <span className="block truncate text-xs text-sidebar-foreground/80">
+              <span className="block truncate text-[11px] leading-tight text-sidebar-foreground/80">
                 {p.to ? p.desc : "Coming soon"}
               </span>
             </span>
@@ -54,7 +54,7 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
           </>
         );
         const cls = cn(
-          "flex items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-200",
+          "flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition-all duration-200",
           on
             ? "border-ring-active bg-sidebar-active text-sidebar-accent-foreground shadow-active"
             : p.to
