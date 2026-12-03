@@ -235,8 +235,7 @@ function UserMenu() {
         </span>
         <span className="hidden text-left leading-tight xl:block">
           <span className="block text-sm font-medium">{USER.name}</span>
-          <span className="block text-[11px] text-muted-foreground">role: {USER.role}</span>
-          <span className="block text-[11px] text-muted-foreground">dept: {USER.department}</span>
+          <span className="block text-[11px] text-muted-foreground">{USER.role}</span>
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
