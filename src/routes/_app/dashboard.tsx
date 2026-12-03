@@ -1,0 +1,216 @@
+import { useMemo, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, ChevronRight, LayoutGrid, List, Plug, Search } from "lucide-react";
+import { DOMAINS, USER } from "@/lib/bankx-data";
+import type { Domain } from "@/lib/bankx-data";
+import { Pathways } from "@/components/bankx/Pathways";
+import { PageHeader } from "@/components/bankx/Shell";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/_app/dashboard")({
+  head: () => ({
+    meta: [
+      { title: "Explore the Bank · BANKX Connected Intelligence" },
+      { name: "description", content: "Explore banking domains and their application pathways." },
+      { property: "og:title", content: "Explore the Bank · BANKX" },
+      { property: "og:description", content: "Browse banking domains and application pathways." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Dashboard,
+});
+
+function Dashboard() {
+  const [query, setQuery] = useState("");
+  const [view, setView] = useState<"map" | "list">("map");
+
+  const domains = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return DOMAINS.filter((domain) => {
+      const searchable =
+        `${domain.name} ${domain.description} ${domain.subdomains.map((subdomain) => subdomain.name).join(" ")} ${(domain.sources ?? []).map((source) => source.name).join(" ")}`.toLowerCase();
+      return normalizedQuery.length === 0 || searchable.includes(normalizedQuery);
+    });
+  }, [query]);
+
+  return (
+    <div className="mx-auto max-w-[1400px]">
+      <PageHeader
+        title={
+          <>
+            Good morning, <span className="text-signal">{USER.name}</span>
+          </>
+        }
+        description="Explore domains, applications and operational knowledge."
+      />
+      <Pathways active="explore" />
+
+      <section
+        className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
+        aria-label="Domain search and view"
+      >
+        <div className="relative min-w-0 flex-1">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+            }}
+            placeholder="Search domains, subdomains or sources…"
+            aria-label="Search domains"
+            className="h-11 pl-10"
+          />
+        </div>
+        <div
+          className="flex gap-1 self-start rounded-lg border border-border p-1 sm:self-auto"
+          role="group"
+          aria-label="Domain view"
+        >
+          <Button
+            type="button"
+            variant={view === "map" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => {
+              setView("map");
+            }}
+            aria-pressed={view === "map"}
+          >
+            <LayoutGrid className="size-4" /> Tiles
+          </Button>
+          <Button
+            type="button"
+            variant={view === "list" ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => {
+              setView("list");
+            }}
+            aria-pressed={view === "list"}
+          >
+            <List className="size-4" /> List
+          </Button>
+        </div>
+      </section>
+
+      <section className="mt-5" aria-label="Bank domains">
+        <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
+          <span className="inline-flex min-w-7 items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+            {domains.length}
+          </span>
+          <span>
+            {domains.length === DOMAINS.length
+              ? `${domains.length === 1 ? "domain" : "domains"} displayed`
+              : `of ${DOMAINS.length} domains displayed`}
+          </span>
+        </div>
+        {domains.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-border p-10 text-center">
+            <p className="font-medium">No domains match that search.</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Try a broader term such as “ledger”.
+            </p>
+          </div>
+        ) : view === "map" ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {domains.map((domain) => (
+              <DomainTile
+                key={domain.id}
+                domain={domain}
+              />
+            ))}
+            <div className="flex min-h-32 flex-col items-center justify-center rounded-xl border border-dashed border-border text-sm text-muted-foreground">
+              More domains coming
+            </div>
+          </div>
+        ) : (
+          <div className="overflow-hidden rounded-lg border border-border">
+            {domains.map((domain) => (
+              <div
+                key={domain.id}
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-b border-border px-4 py-3 last:border-0 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+              >
+                <domain.icon className="size-7 text-primary" />
+                <div className="min-w-0">
+                  <p className="font-medium">{domain.name}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {domain.subdomains.map((subdomain) => (
+                      <SubdomainChip key={subdomain.id} subdomain={subdomain} />
+                    ))}
+                  </div>
+                </div>
+                <SubdomainCount count={domain.subdomains.length} />
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+    </div>
+  );
+}
+
+function SubdomainChip({ subdomain }: { subdomain: Domain["subdomains"][number] }) {
+  const cls =
+    "inline-flex max-w-full items-center gap-1.5 rounded-lg border border-border bg-muted px-2.5 py-1.5 text-[13px] font-medium text-foreground transition hover:border-primary/60 hover:bg-primary/10 hover:text-primary";
+  const inner = (
+    <>
+      <subdomain.icon className="size-4 shrink-0 text-primary" />
+      <span className="truncate">{subdomain.name}</span>
+      {subdomain.to !== undefined && <ArrowUpRight className="size-3.5 shrink-0" />}
+    </>
+  );
+  return subdomain.to !== undefined ? (
+    <Link to={subdomain.to} className={cls}>
+      {inner}
+    </Link>
+  ) : (
+    <button
+      type="button"
+      className={cls}
+      onClick={() => {
+        toast.info(`${subdomain.name} page is being prepared.`);
+      }}
+    >
+      {inner}
+    </button>
+  );
+}
+
+function SubdomainCount({ count }: { count: number }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+      <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+        {count}
+      </span>
+      {count === 1 ? "subdomain" : "subdomains"}
+    </span>
+  );
+}
+
+function DomainTile({ domain }: { domain: Domain }) {
+  return (
+    <article
+      aria-label={domain.name}
+      className="flex h-full min-h-32 flex-col rounded-xl border border-border bg-linear-to-b from-card to-muted/40 p-4 shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_6px_14px_-6px_rgb(0_0_0/0.25)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_10px_20px_-8px_rgb(0_0_0/0.3)]"
+    >
+      <span className="flex size-11 items-center justify-center rounded-xl bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
+        <domain.icon className="size-6 text-primary" />
+      </span>
+      <h3 className="mt-3 text-[15px] font-semibold">{domain.name}</h3>
+      <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{domain.description}</p>
+      {domain.subdomains.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {domain.subdomains.map((subdomain) => (
+            <SubdomainChip key={subdomain.id} subdomain={subdomain} />
+          ))}
+        </div>
+      )}
+      <div className="mt-auto pt-4">
+        <SubdomainCount count={domain.subdomains.length} />
+      </div>
+    </article>
+  );
+}

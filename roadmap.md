@@ -1,0 +1,8 @@
+- [x] Bring the uploaded BANKX demo into the app while preserving TanStack routing and sample content.
+- [x] Apply the requested landing, dashboard, Discover, and Meridian UX changes.
+- [x] Verify routes and interactions, then mark the migration ledger complete.
+- [ ] Generate the requested output in React.js; exact output format is pending clarification.
+- [ ] Increase the login headline and supporting-copy text size.
+- [ ] Enlarge dashboard domain icons and show domain details on hover.
+- [ ] Update Discover labels, remove domain/application filters, and reduce the question area height.
+- [ ] Restore original-source content for the Integrated Summary and Meridian pages.
