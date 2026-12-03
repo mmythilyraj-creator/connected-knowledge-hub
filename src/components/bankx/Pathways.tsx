@@ -33,7 +33,7 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-lg border shadow-raised",
                 on
-                  ? "border-primary-foreground/25 bg-primary-foreground/15 text-primary-foreground"
+                  ? "border-sidebar-accent-foreground/25 bg-sidebar-accent-foreground/15 text-sidebar-accent-foreground"
                   : "border-sidebar-border bg-sidebar-accent text-sidebar-primary",
               )}
             >
@@ -43,7 +43,7 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
               <span
                 className={cn(
                   "block truncate text-[13px] leading-tight font-semibold",
-                  on ? "text-primary-foreground" : "text-sidebar-foreground",
+                  on ? "text-sidebar-accent-foreground" : "text-sidebar-foreground",
                 )}
               >
                 {p.label}
@@ -51,14 +51,14 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
               <span
                 className={cn(
                   "block truncate text-[11px] leading-tight",
-                  on ? "text-primary-foreground/85" : "text-sidebar-foreground/80",
+                  on ? "text-sidebar-accent-foreground/85" : "text-sidebar-foreground/80",
                 )}
               >
                 {p.to ? p.desc : "Coming soon"}
               </span>
             </span>
             {p.id === "explore" && on && (
-              <span className="ml-auto shrink-0 rounded-full bg-primary-foreground/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
+              <span className="ml-auto shrink-0 rounded-full bg-sidebar-accent-foreground/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-sidebar-accent-foreground">
                 Default
               </span>
             )}
@@ -68,7 +68,7 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
         const cls = cn(
           "flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition-all duration-200",
           on
-            ? "border-ring-active bg-signal text-primary-foreground shadow-active"
+            ? "border-ring-active bg-sidebar-active text-sidebar-accent-foreground shadow-active"
             : p.to
               ? "border-sidebar-border bg-sidebar text-sidebar-foreground shadow-raised hover:-translate-y-0.5 hover:border-sidebar-primary/60 hover:bg-sidebar-accent active:translate-y-0 active:shadow-none"
               : "cursor-not-allowed border-dashed border-sidebar-border bg-sidebar/90 text-sidebar-foreground",
