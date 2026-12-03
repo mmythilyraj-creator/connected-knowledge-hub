@@ -106,7 +106,7 @@
   --gradient-hero: linear-gradient(135deg, var(--sidebar), color-mix(in oklab, var(--sidebar) 78%, var(--primary)));
   --shadow-glow: 0 12px 32px -22px color-mix(in oklab, var(--primary) 48%, transparent);
   --shadow-raised: 0 1px 0 color-mix(in oklab, var(--sidebar-foreground) 18%, transparent), 0 5px 0 color-mix(in oklab, var(--foreground) 24%, var(--sidebar)), 0 14px 24px -12px color-mix(in oklab, var(--foreground) 48%, transparent);
-  --sidebar-active: oklch(0.44 0.014 258);
+  --sidebar-active: oklch(0.396 0.014 258);
   --ring-active: oklch(0.7 0.15 200);
   --shadow-emboss:
     inset 0 1px 0 oklch(1 0 0 / 95%), inset 0 -1px 0 oklch(0.23 0.04 258 / 7%),
@@ -166,7 +166,7 @@
   --gradient-hero: linear-gradient(135deg, var(--sidebar), color-mix(in oklab, var(--sidebar) 78%, var(--primary)));
   --shadow-glow: 0 12px 32px -22px color-mix(in oklab, var(--primary) 48%, transparent);
   --shadow-raised: 0 1px 0 color-mix(in oklab, var(--sidebar-foreground) 14%, transparent), 0 5px 0 color-mix(in oklab, var(--foreground) 30%, var(--sidebar)), 0 14px 24px -12px color-mix(in oklab, var(--foreground) 56%, transparent);
-  --sidebar-active: oklch(0.38 0.014 258);
+  --sidebar-active: oklch(0.342 0.014 258);
   --ring-active: oklch(0.79 0.14 198);
   --shadow-emboss:
     inset 0 1px 0 oklch(1 0 0 / 9%), inset 0 -1px 0 oklch(0 0 0 / 32%),
