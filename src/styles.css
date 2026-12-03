@@ -113,8 +113,8 @@
     0 1px 2px oklch(0.23 0.04 258 / 8%), 0 18px 38px -24px oklch(0.23 0.04 258 / 45%);
   --shadow-active:
     0 0 0 0.5px color-mix(in oklab, var(--ring-active) 100%, transparent),
-    0 0 16px 2px color-mix(in oklab, var(--ring-active) 38%, transparent),
-    0 0 34px 8px color-mix(in oklab, var(--primary) 20%, transparent),
+    0 0 16px 2px color-mix(in oklab, var(--ring-active) 19%, transparent),
+    0 0 34px 8px color-mix(in oklab, var(--primary) 10%, transparent),
     0 16px 36px -20px color-mix(in oklab, var(--primary) 60%, transparent);
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -173,8 +173,8 @@
     0 1px 2px oklch(0 0 0 / 34%), 0 18px 38px -24px oklch(0 0 0 / 70%);
   --shadow-active:
     0 0 0 0.5px color-mix(in oklab, var(--ring-active) 100%, transparent),
-    0 0 16px 2px color-mix(in oklab, var(--ring-active) 42%, transparent),
-    0 0 34px 8px color-mix(in oklab, var(--primary) 22%, transparent),
+    0 0 16px 2px color-mix(in oklab, var(--ring-active) 21%, transparent),
+    0 0 34px 8px color-mix(in oklab, var(--primary) 11%, transparent),
     0 16px 36px -20px color-mix(in oklab, var(--primary) 60%, transparent);
 }
 
