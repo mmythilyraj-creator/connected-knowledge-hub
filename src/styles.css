@@ -106,13 +106,13 @@
   --gradient-hero: linear-gradient(135deg, var(--sidebar), color-mix(in oklab, var(--sidebar) 78%, var(--primary)));
   --shadow-glow: 0 12px 32px -22px color-mix(in oklab, var(--primary) 48%, transparent);
   --shadow-raised: 0 1px 0 color-mix(in oklab, var(--sidebar-foreground) 18%, transparent), 0 5px 0 color-mix(in oklab, var(--foreground) 24%, var(--sidebar)), 0 14px 24px -12px color-mix(in oklab, var(--foreground) 48%, transparent);
-  --sidebar-active: oklch(0.56 0.012 258);
+  --sidebar-active: oklch(0.44 0.014 258);
   --ring-active: oklch(0.7 0.15 200);
   --shadow-emboss:
     inset 0 1px 0 oklch(1 0 0 / 95%), inset 0 -1px 0 oklch(0.23 0.04 258 / 7%),
     0 1px 2px oklch(0.23 0.04 258 / 8%), 0 18px 38px -24px oklch(0.23 0.04 258 / 45%);
   --shadow-active:
-    0 0 0 0.5px color-mix(in oklab, var(--ring-active) 100%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--ring-active) 100%, transparent),
     0 0 16px 2px color-mix(in oklab, var(--ring-active) 19%, transparent),
     0 0 34px 8px color-mix(in oklab, var(--primary) 10%, transparent),
     0 16px 36px -20px color-mix(in oklab, var(--primary) 60%, transparent);
@@ -166,13 +166,13 @@
   --gradient-hero: linear-gradient(135deg, var(--sidebar), color-mix(in oklab, var(--sidebar) 78%, var(--primary)));
   --shadow-glow: 0 12px 32px -22px color-mix(in oklab, var(--primary) 48%, transparent);
   --shadow-raised: 0 1px 0 color-mix(in oklab, var(--sidebar-foreground) 14%, transparent), 0 5px 0 color-mix(in oklab, var(--foreground) 30%, var(--sidebar)), 0 14px 24px -12px color-mix(in oklab, var(--foreground) 56%, transparent);
-  --sidebar-active: oklch(0.5 0.012 258);
+  --sidebar-active: oklch(0.38 0.014 258);
   --ring-active: oklch(0.79 0.14 198);
   --shadow-emboss:
     inset 0 1px 0 oklch(1 0 0 / 9%), inset 0 -1px 0 oklch(0 0 0 / 32%),
     0 1px 2px oklch(0 0 0 / 34%), 0 18px 38px -24px oklch(0 0 0 / 70%);
   --shadow-active:
-    0 0 0 0.5px color-mix(in oklab, var(--ring-active) 100%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--ring-active) 100%, transparent),
     0 0 16px 2px color-mix(in oklab, var(--ring-active) 21%, transparent),
     0 0 34px 8px color-mix(in oklab, var(--primary) 11%, transparent),
     0 16px 36px -20px color-mix(in oklab, var(--primary) 60%, transparent);
