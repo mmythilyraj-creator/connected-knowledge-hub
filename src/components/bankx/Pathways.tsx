@@ -7,7 +7,7 @@ const PATHS = [
   {
     id: "explore",
     label: "Explore the Bank",
-    desc: "Navigate domains & applications",
+    desc: "Domains & applications",
     icon: Compass,
     to: "/dashboard" as const,
   },
