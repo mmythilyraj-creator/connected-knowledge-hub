@@ -56,7 +56,7 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
         const cls = cn(
           "flex items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-200",
           on
-            ? "border-primary bg-sidebar-accent text-sidebar-accent-foreground shadow-glow ring-[3px] ring-primary ring-offset-2 ring-offset-background"
+            ? "border-ring-active bg-sidebar-active text-sidebar-accent-foreground shadow-active"
             : p.to
               ? "border-sidebar-border bg-sidebar text-sidebar-foreground shadow-raised hover:-translate-y-0.5 hover:border-sidebar-primary/60 hover:bg-sidebar-accent active:translate-y-0 active:shadow-none"
               : "cursor-not-allowed border-dashed border-sidebar-border bg-sidebar/90 text-sidebar-foreground",
