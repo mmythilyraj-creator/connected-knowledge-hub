@@ -54,7 +54,8 @@ function Meridian() {
     <div className="mx-auto max-w-[1500px]">
       <PageHeader
         crumbs={[{ label: "Explore the Bank", to: "/dashboard" }, { label: "Retail Banking", to: "/dashboard" }, { label: "Meridian" }]}
-        title={<span className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl bg-signal text-primary-foreground"><Globe2 className="size-6" /></span>Meridian</span>}
+        title={<span className="flex items-center gap-2"><span className="flex size-8 items-center justify-center rounded-xl bg-signal text-primary-foreground"><Globe2 className="size-4" /></span>Meridian</span>}
+        titleClassName="text-[15px] md:text-[19px]"
         description="Retail banking core — application intelligence across health, business, technology and modernisation."
       />
 

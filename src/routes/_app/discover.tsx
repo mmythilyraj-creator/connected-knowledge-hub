@@ -142,6 +142,7 @@ function Discover() {
       <PageHeader
         crumbs={[{ label: "Home", to: "/dashboard" }, { label: "Discover Knowledge" }]}
         title="Discover Knowledge"
+        titleClassName="text-[15px] md:text-[19px]"
         description="Ask the bank a question across its applications and evidence."
       />
       <Pathways active="discover" />
