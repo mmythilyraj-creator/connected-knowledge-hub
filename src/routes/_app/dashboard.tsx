@@ -147,7 +147,7 @@ function Dashboard() {
 
 function SubdomainChip({ subdomain }: { subdomain: Domain["subdomains"][number] }) {
   const cls =
-    "inline-flex max-w-full items-center gap-1.5 rounded-lg border border-border bg-muted px-2.5 py-1.5 text-[13px] font-medium text-foreground transition hover:border-primary/60 hover:bg-primary/10 hover:text-primary";
+    "inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-foreground transition hover:border-primary/60 hover:bg-primary/10 hover:text-primary";
   const inner = (
     <>
       <subdomain.icon className="size-4 shrink-0 text-primary" />
@@ -187,21 +187,21 @@ function DomainTile({ domain }: { domain: Domain }) {
   return (
     <article
       aria-label={domain.name}
-      className="flex h-full min-h-32 flex-col rounded-xl border border-border bg-linear-to-b from-card to-muted/40 p-4 shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_6px_14px_-6px_rgb(0_0_0/0.25)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_10px_20px_-8px_rgb(0_0_0/0.3)]"
+      className="flex h-full min-h-28 flex-col rounded-xl border border-border bg-linear-to-b from-card to-muted/40 p-3 shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_6px_14px_-6px_rgb(0_0_0/0.25)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_10px_20px_-8px_rgb(0_0_0/0.3)]"
     >
-      <span className="flex size-11 items-center justify-center rounded-xl bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
-        <domain.icon className="size-6 text-primary" />
+      <span className="flex size-9 items-center justify-center rounded-lg bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
+        <domain.icon className="size-5 text-primary" />
       </span>
-      <h3 className="mt-3 text-[15px] font-semibold">{domain.name}</h3>
-      <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{domain.description}</p>
+      <h3 className="mt-2 text-sm font-semibold">{domain.name}</h3>
+      <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">{domain.description}</p>
       {domain.subdomains.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-1.5">
           {domain.subdomains.map((subdomain) => (
             <SubdomainChip key={subdomain.id} subdomain={subdomain} />
           ))}
         </div>
       )}
-      <div className="mt-auto pt-4">
+      <div className="mt-auto pt-2.5">
         <SubdomainCount count={domain.subdomains.length} />
       </div>
     </article>
@@ -224,7 +224,7 @@ function TilePager({
   const visible = domains.slice(current * PAGE_SIZE, current * PAGE_SIZE + PAGE_SIZE);
   return (
     <div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((domain) => (
           <DomainTile key={domain.id} domain={domain} />
         ))}
