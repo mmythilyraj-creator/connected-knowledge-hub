@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Compass,
   Sparkles,
@@ -20,7 +20,7 @@ import {
   AppWindow,
   Boxes,
 } from "lucide-react";
-import { Logo, LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { USER, DOMAINS, RECENT_APPS, FOCUS_AREAS } from "@/lib/bankx-data";
 import {
   CommandDialog,
@@ -53,9 +53,7 @@ const FUTURE = [
 ];
 
 export function Shell({ children }: { children: ReactNode }): ReactElement {
-  const [collapsed, setCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const path = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -72,94 +70,12 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
 
   return (
     <div className="flex min-h-screen w-full bg-background bg-aurora">
-      <aside
-        className={cn(
-          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-all md:flex",
-          collapsed ? "w-[76px]" : "w-64",
-        )}
-      >
-        <div className="flex h-16 items-center px-4">
-          {collapsed ? <LogoMark /> : <Logo inverse />}
-        </div>
-        <nav className="flex-1 space-y-1 px-3 py-4" aria-label="Main">
-          {!collapsed && (
-            <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-sidebar-foreground/80">
-              Pathways
-            </p>
-          )}
-          {NAV.map((n) => {
-            const active = path.startsWith(n.to);
-            return (
-              <Link
-                key={n.to}
-                to={n.to}
-                title={n.label}
-                className={cn(
-                  "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
-                  active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-raised"
-                    : "text-sidebar-foreground/90 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground hover:shadow-raised",
-                )}
-              >
-                <n.icon className="size-5 shrink-0 text-sidebar-primary" />
-                {!collapsed && <span className="truncate">{n.label}</span>}
-              </Link>
-            );
-          })}
-          {!collapsed && (
-            <p className="px-3 pb-2 pt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-sidebar-foreground/80">
-              Coming soon
-            </p>
-          )}
-          {FUTURE.map((f) => (
-            <div
-              key={f.label}
-              aria-disabled="true"
-              title={`${f.label} — coming soon`}
-              className="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-sidebar-foreground/70"
-            >
-              <f.icon className="size-5 shrink-0 text-sidebar-primary/70" />
-              {!collapsed && <span className="truncate">{f.label}</span>}
-            </div>
-          ))}
-        </nav>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setCollapsed((c) => !c);
-          }}
-          className="m-3 flex items-center gap-2 text-xs text-sidebar-foreground/90 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-          aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
-        >
-          {collapsed ? (
-            <PanelLeftOpen className="size-4" />
-          ) : (
-            <>
-              <PanelLeftClose className="size-4" /> Collapse
-            </>
-          )}
-        </Button>
-      </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/70 px-4 backdrop-blur-xl md:px-6">
-          <div className="md:hidden">
-            <LogoMark className="size-8" />
-          </div>
-          <Button
-            variant="outline"
-            onClick={() => {
-              setSearchOpen(true);
-            }}
-            className="h-10 min-w-0 flex-1 justify-start gap-3 bg-muted/50 px-3 text-sm text-muted-foreground hover:border-primary/40 md:max-w-xl"
-          >
-            <Search className="size-4 shrink-0" />
-            <span className="truncate">Search domains, applications, modules, knowledge…</span>
-            <kbd className="ml-auto hidden rounded-md border border-border px-1.5 font-mono text-[10px] sm:inline">
-              ⌘K
-            </kbd>
-          </Button>
+          <Link to="/dashboard" aria-label="BANKX home" className="shrink-0">
+            <Logo />
+          </Link>
           <div className="ml-auto flex items-center gap-1.5">
             <Notifications />
             <Help />

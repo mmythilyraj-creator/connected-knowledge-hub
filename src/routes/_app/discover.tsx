@@ -150,27 +150,13 @@ function Discover() {
       <section className="mt-8" aria-label="Recent Application">
         <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-display text-lg font-semibold">Recent Application</h2>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                value={appQuery}
-                onChange={(event) => {
-                  setAppQuery(event.target.value);
-                }}
-                placeholder="Name or application ID"
-                aria-label="Search applications"
-                className="h-10 pl-9 sm:w-60"
-              />
-            </div>
-          </div>
         </div>
         {apps.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border p-7 text-center text-sm text-muted-foreground">
             No applications match that search.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6">
             {apps.map((app) => {
               const selected = selectedApp === app.id;
               return (
@@ -185,14 +171,14 @@ function Discover() {
                   }}
                   aria-pressed={selected}
                   className={cn(
-                    "h-auto min-h-28 w-full flex-col items-start justify-start whitespace-normal p-3 text-left",
+                    "h-auto min-h-24 w-full flex-col items-start justify-start whitespace-normal p-2.5 text-left",
                     selected && "border-primary bg-primary/5",
                   )}
                 >
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
-                    <app.icon className="size-5 text-primary" />
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                    <app.icon className="size-6! text-primary" />
                   </span>
-                  <span className="mt-2 line-clamp-2 text-sm font-semibold text-foreground">
+                  <span className="mt-2 line-clamp-2 text-[13px] font-semibold text-foreground">
                     {app.name}
                   </span>
                   <span className="mt-1 font-mono text-xs font-normal text-muted-foreground">

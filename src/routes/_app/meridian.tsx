@@ -61,7 +61,7 @@ function Meridian() {
 
 
 
-      <div className={cn("mt-4 grid gap-6 transition-all", railOpen ? "lg:grid-cols-[280px_minmax(0,1fr)]" : "lg:grid-cols-[64px_minmax(0,1fr)]")}>
+      <div className={cn("mt-4 grid gap-6 transition-all", railOpen ? "lg:grid-cols-[240px_minmax(0,1fr)]" : "lg:grid-cols-[64px_minmax(0,1fr)]")}>
         {/* Intelligence rail */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           {!railOpen ? (

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronRight, LayoutGrid, List, Plug, Search } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, LayoutGrid, List, Plug, Search } from "lucide-react";
 import { DOMAINS, USER } from "@/lib/bankx-data";
 import type { Domain } from "@/lib/bankx-data";
 import { Pathways } from "@/components/bankx/Pathways";
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/_app/dashboard")({
 function Dashboard() {
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"map" | "list">("map");
+  const [page, setPage] = useState(0);
 
   const domains = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -60,6 +61,7 @@ function Dashboard() {
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
+              setPage(0);
             }}
             placeholder="Search domains, subdomains or sources…"
             aria-label="Search domains"
@@ -115,17 +117,7 @@ function Dashboard() {
             </p>
           </div>
         ) : view === "map" ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {domains.map((domain) => (
-              <DomainTile
-                key={domain.id}
-                domain={domain}
-              />
-            ))}
-            <div className="flex min-h-32 flex-col items-center justify-center rounded-xl border border-dashed border-border text-sm text-muted-foreground">
-              More domains coming
-            </div>
-          </div>
+          <TilePager domains={domains} page={page} setPage={setPage} />
         ) : (
           <div className="overflow-hidden rounded-lg border border-border">
             {domains.map((domain) => (
@@ -213,5 +205,78 @@ function DomainTile({ domain }: { domain: Domain }) {
         <SubdomainCount count={domain.subdomains.length} />
       </div>
     </article>
+  );
+}
+
+const PAGE_SIZE = 6;
+
+function TilePager({
+  domains,
+  page,
+  setPage,
+}: {
+  domains: Domain[];
+  page: number;
+  setPage: (page: number) => void;
+}) {
+  const pages = Math.max(1, Math.ceil(domains.length / PAGE_SIZE));
+  const current = Math.min(page, pages - 1);
+  const visible = domains.slice(current * PAGE_SIZE, current * PAGE_SIZE + PAGE_SIZE);
+  return (
+    <div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((domain) => (
+          <DomainTile key={domain.id} domain={domain} />
+        ))}
+      </div>
+      {pages > 1 && (
+        <div className="mt-4 flex items-center justify-center gap-3" aria-label="Domain pages">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Previous domains"
+            disabled={current === 0}
+            onClick={() => {
+              setPage(current - 1);
+            }}
+          >
+            <ChevronLeft className="size-4" />
+          </Button>
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: pages }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Page ${index + 1}`}
+                aria-current={index === current}
+                onClick={() => {
+                  setPage(index);
+                }}
+                className={cn(
+                  "h-2 rounded-full transition-all",
+                  index === current ? "w-6 bg-primary" : "w-2 bg-border hover:bg-primary/50",
+                )}
+              />
+            ))}
+          </div>
+          <span className="text-xs text-muted-foreground">
+            {current + 1} / {pages}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Next domains"
+            disabled={current >= pages - 1}
+            onClick={() => {
+              setPage(current + 1);
+            }}
+          >
+            <ChevronRight className="size-4" />
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }

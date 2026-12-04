@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff, KeyRound, Loader2, Lock, Mail, Network } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Network } from "lucide-react";
 import { Logo } from "@/components/bankx/Logo";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -224,21 +224,6 @@ function Login() {
                   Sign in <ArrowRight className="size-4" />
                 </>
               )}
-            </Button>
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              <div className="h-px flex-1 bg-border" />
-              or
-              <div className="h-px flex-1 bg-border" />
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => {
-                void navigate({ to: "/dashboard" });
-              }}
-              className="h-12 w-full rounded-full"
-            >
-              <KeyRound className="size-4" /> Continue with Enterprise SSO
             </Button>
           </form>
         </div>
