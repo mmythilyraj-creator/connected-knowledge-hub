@@ -40,6 +40,7 @@ function Dashboard() {
   return (
     <div className="mx-auto max-w-[1400px]">
       <PageHeader
+        titleClassName="text-[19px] md:text-[24px]"
         title={
           <>
             Good morning, <span className="text-signal">{USER.name}</span>

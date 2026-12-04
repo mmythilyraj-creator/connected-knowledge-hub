@@ -366,11 +366,13 @@ export function PageHeader({
   title,
   description,
   actions,
+  titleClassName,
 }: {
   crumbs?: Array<{ label: string; to?: "/dashboard" | "/discover" | "/meridian" }>;
   title: ReactNode;
   description?: string;
   actions?: ReactNode;
+  titleClassName?: string;
 }): ReactElement {
   return (
     <div className="mb-8">
@@ -395,7 +397,9 @@ export function PageHeader({
       )}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:flex sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="font-display text-2xl font-semibold md:text-3xl">{title}</h1>
+          <h1 className={cn("font-display text-2xl font-semibold md:text-3xl", titleClassName)}>
+            {title}
+          </h1>
           {description !== undefined && description.length > 0 && (
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{description}</p>
           )}
